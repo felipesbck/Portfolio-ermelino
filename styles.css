@@ -229,7 +229,7 @@ html.intro-active .site-intro {
   .hero-art img { height: min(95vw, 410px); }
 }
 
-/* Fotografia com fundo original e transição do verde para o preto */
+/* Retrato original com enquadramento ajustado à altura da abertura */
 .hero {
   position: relative;
   background: linear-gradient(100deg, #174333 0%, #174333 32%, #10291e 52%, #111713 72%, #0c100d 100%);
@@ -249,17 +249,19 @@ html.intro-active .site-intro {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0%, #000 29%, #000 100%);
+  display: block;
+  mask-image: none;
 }
 .hero-art::before { content: none; }
 .hero-art img {
   display: block;
-  width: 100%;
+  width: min(100%, 600px);
   max-width: none;
   height: 100%;
+  margin-left: auto;
   object-fit: cover;
   object-position: center 20%;
-  mask-image: none;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
 }
 @media (max-width: 680px) {
   .hero {
@@ -274,5 +276,5 @@ html.intro-active .site-intro {
     margin-inline: -18px;
     mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
   }
-  .hero-art img { width: 100%; height: 100%; object-position: center 16%; }
+  .hero-art img { width: 100%; height: 100%; object-position: center 20%; mask-image: none; }
 }
