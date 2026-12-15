@@ -23,6 +23,12 @@
     });
   }
   document.title = doctor.name + " | " + doctor.specialty;
+  const heroName = document.querySelector(".hero-name h1");
+  const nameParts = doctor.name.split(/\s+/);
+  const surname = nameParts.splice(-2).join(" ");
+  const surnameLine = document.createElement("span");
+  surnameLine.textContent = surname;
+  heroName.replaceChildren(document.createTextNode(nameParts.join(" ") + " "), surnameLine);
   const portrait = document.getElementById("portrait");
   portrait.src = doctor.portrait;
   portrait.alt = doctor.portraitAlt;
@@ -50,20 +56,66 @@
     training.append(li);
   });
   const services = document.getElementById("services");
+  const detailDialog = document.getElementById("service-detail");
+  const detailTitle = document.getElementById("service-detail-title");
+  const detailMeta = document.getElementById("service-detail-meta");
+  const detailImage = document.getElementById("service-detail-image");
+  const detailLogo = document.getElementById("service-detail-logo");
+  let selectedCard = null;
+  function showService(service, button) {
+    selectedCard = button;
+    detailTitle.textContent = service.title;
+    detailMeta.textContent = [service.institution, service.year].filter(Boolean).join(" · ");
+    detailMeta.hidden = !detailMeta.textContent;
+    detailImage.hidden = !service.image;
+    if (service.image) {
+      detailImage.src = service.image;
+      detailImage.alt = service.imageAlt || service.title;
+    } else {
+      detailImage.removeAttribute("src");
+      detailImage.alt = "";
+    }
+    detailLogo.hidden = !service.logo;
+    if (service.logo) detailLogo.src = service.logo;
+    else detailLogo.removeAttribute("src");
+    detailDialog.showModal();
+  }
   doctor.services.forEach(service => {
     const card = document.createElement("article");
     card.className = "service-card";
-    const heading = document.createElement("h3");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "service-open";
+    button.setAttribute("aria-haspopup", "dialog");
+    const heading = document.createElement("span");
+    heading.className = "service-title";
     heading.textContent = service.title;
-    card.append(heading);
+    button.append(heading);
     const detail = [service.institution, service.year].filter(Boolean).join(" · ");
     if (detail) {
-      const description = document.createElement("p");
+      const description = document.createElement("span");
+      description.className = "service-meta";
       description.textContent = detail;
-      card.append(description);
+      button.append(description);
     }
-    if (service.logo) card.append(institutionLogo(service.logo));
+    if (service.logo) button.append(institutionLogo(service.logo));
+    const more = document.createElement("span");
+    more.className = "service-more";
+    more.textContent = "Ver detalhes ↗";
+    button.append(more);
+    button.addEventListener("click", () => showService(service, button));
+    card.append(button);
     services.append(card);
+  });
+  detailDialog.querySelector(".close").addEventListener("click", () => detailDialog.close());
+  detailDialog.addEventListener("click", event => {
+    if (event.target === detailDialog) {
+      const r = detailDialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) detailDialog.close();
+    }
+  });
+  detailDialog.addEventListener("close", () => {
+    if (selectedCard) selectedCard.focus();
   });
   const faq = document.getElementById("faq-list");
   doctor.faqs.forEach(item => {
@@ -191,6 +243,7 @@
           if (value !== attr.value) node.setAttribute(attr.name, value);
         });
       });
+      moving.querySelector(".emblem-snake").setAttribute("mask", "url(#intro-copy-emblem-snake-reveal)");
       intro.append(moving);
       moving.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: "both" });
       window.setTimeout(() => {
@@ -209,7 +262,7 @@
           { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${scale})` }
         ], { duration: 900, easing: "cubic-bezier(.22,.7,.25,1)", fill: "forwards" });
         flight.finished.then(finishIntro, finishIntro);
-      }, 800);
+      }, 1650);
       motionPreference.addEventListener("change", event => {
         if (event.matches) finishIntro();
       });
