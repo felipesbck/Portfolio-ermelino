@@ -324,11 +324,12 @@ html.intro-active .site-intro {
 .hero-name h1 { margin: 0; min-width: 0; }
 .medical-emblem {
   display: block;
-  width: clamp(36px, 4vw, 58px);
+  width: clamp(60px, 6vw, 88px);
+  order: -1;
   height: auto;
   flex: 0 0 auto;
   opacity: .95;
 }
 @media (max-width: 680px) {
-  .medical-emblem { width: clamp(30px, 8vw, 42px); }
+  .medical-emblem { width: clamp(40px, 12vw, 60px); }
 }
