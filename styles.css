@@ -229,16 +229,23 @@ html.intro-active .site-intro {
   .hero-art img { height: min(95vw, 410px); }
 }
 
-/* Integração do retrato à base da abertura */
-.hero-art { justify-content: flex-end; }
+/* Retrato editorial com transição na base */
+.hero-art {
+  height: clamp(320px, 34vw, 455px);
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%);
+}
 .hero-art::before { content: none; }
 .hero-art img {
-  width: auto;
+  width: min(100%, 520px);
   max-width: 100%;
-  height: clamp(390px, 43vw, 570px);
-  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  height: auto;
+  align-self: flex-start;
+  mask-image: none;
 }
 @media (max-width: 680px) {
-  .hero-art { justify-content: center; }
-  .hero-art img { height: min(110vw, 460px); }
+  .hero-art { height: min(88vw, 400px); }
+  .hero-art img { width: min(100%, 440px); height: auto; }
 }
