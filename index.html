@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4ee">
+  <script>
+    // A abertura é decorativa e acontece uma vez por sessão.
+    (() => {
+      if (location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("ermelino-intro-seen")) return;
+        sessionStorage.setItem("ermelino-intro-seen", "1");
+      } catch (_) {}
+      document.documentElement.classList.add("intro-active");
+      window.setTimeout(() => document.documentElement.classList.remove("intro-active"), 4000);
+    })();
+  </script>
   <meta name="description" content="Template de apresentação profissional para médicos.">
   <title>Dr. Ermelino Franco Becker | Cardiologia</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -15,6 +27,36 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="site-intro" aria-hidden="true">
+    <svg class="asclepius" viewBox="0 0 240 340" fill="none" focusable="false">
+      <defs>
+        <linearGradient id="intro-gold" x1="70" y1="20" x2="165" y2="315" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e1c795"/>
+          <stop offset=".5" stop-color="#b99a62"/>
+          <stop offset="1" stop-color="#d1b47d"/>
+        </linearGradient>
+        <path id="snake-route" pathLength="1" d="M120 299 C100 289 83 278 90 265 C98 250 150 248 154 231 C159 213 88 207 86 187 C84 167 151 157 155 139 C159 120 87 115 86 98 C85 80 121 78 137 68 C150 60 148 50 140 46"/>
+        <mask id="snake-reveal" x="0" y="0" width="240" height="340" maskUnits="userSpaceOnUse">
+          <use href="#snake-route" class="snake-trace" stroke="white" stroke-width="18" stroke-linecap="round"/>
+        </mask>
+        <clipPath id="snake-front">
+          <rect x="60" y="237" width="115" height="24"/>
+          <rect x="60" y="150" width="115" height="27"/>
+          <rect x="60" y="70" width="115" height="18"/>
+        </clipPath>
+      </defs>
+      <use href="#snake-route" class="snake-body" mask="url(#snake-reveal)"/>
+      <path class="intro-rod" pathLength="1" d="M120 32 L120 310" stroke="url(#intro-gold)" stroke-width="7" stroke-linecap="round"/>
+      <circle class="rod-knob" cx="120" cy="27" r="7" fill="url(#intro-gold)"/>
+      <g clip-path="url(#snake-front)">
+        <use href="#snake-route" class="snake-body" mask="url(#snake-reveal)"/>
+      </g>
+      <g class="snake-head">
+        <path d="M136 47 C137 40 147 39 155 44 C153 50 144 53 137 50 Z" fill="url(#intro-gold)"/>
+        <circle cx="149" cy="44" r="1.5" fill="#12352b"/>
+      </g>
+    </svg>
+  </div>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <div class="container header-inner">
