@@ -165,3 +165,35 @@ dialog::backdrop { background: #102c27a6; }
     transition: none;
   }
 }
+
+/* Abertura do bastão de Asclépio */
+.site-intro { display: none; }
+html.intro-active { overflow: hidden; }
+html.intro-active .site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #21483a 0%, #12352b 55%, #0c271f 100%);
+  animation: intro-exit 2.8s linear both;
+}
+.asclepius { width: min(210px, 42vw, 34vh); height: auto; overflow: visible; }
+.snake-body { stroke: url(#intro-gold); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.snake-trace, .intro-rod { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro-active .intro-rod { animation: draw-rod .55s ease-out .05s forwards; }
+.intro-active .snake-trace { animation: draw-snake 1.5s ease-in-out .28s forwards; }
+.rod-knob, .snake-head { opacity: 0; }
+.intro-active .rod-knob { animation: intro-appear .3s ease-out .05s forwards; }
+.intro-active .snake-head { animation: intro-appear .22s ease-out 1.65s forwards; }
+@keyframes draw-rod { to { stroke-dashoffset: 0; } }
+@keyframes draw-snake { to { stroke-dashoffset: 0; } }
+@keyframes intro-appear { to { opacity: 1; } }
+@keyframes intro-exit {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.intro-active { overflow: auto; }
+  html.intro-active .site-intro { display: none; }
+}
