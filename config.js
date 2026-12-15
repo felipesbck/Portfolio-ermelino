@@ -4,7 +4,7 @@ window.DOCTOR = {
   specialty: "Cirurgia Oncológica e Perícia Médica",
   registration: "",
   bio: "O Dr. Ermelino Franco Becker graduou-se em Medicina pela UFPR em 1994 e concluiu o mestrado em Direito Médico pela UNICURITIBA em 2021. Sua formação inclui cirurgia oncológica no Hospital Nossa Senhora das Graças, em 1997, e perícia médica.",
-  portrait: "assets/ermelino-retrato.svg",
+  portrait: "assets/ermelino-original.svg",
   portraitAlt: "Dr. Ermelino Franco Becker",
   training: [
     { title: "Graduação em Medicina", institution: "Universidade Federal do Paraná", detail: "1994", logo: "assets/ufpr.svg" },
