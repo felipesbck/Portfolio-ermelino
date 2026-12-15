@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script src="config.js?v=9" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="config.js?v=10" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <div class="site-intro" aria-hidden="true"></div>
@@ -48,7 +48,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-name">
-            <h1 data-field="name">Dr. Ermelino Franco Becker</h1>
+            <h1>Dr. Ermelino <span>Franco Becker</span></h1>
             <svg class="medical-emblem" viewBox="48 26 96 262" fill="none" aria-hidden="true" focusable="false">
               <defs>
                 <linearGradient id="emblem-gold" x1="52" y1="32" x2="129" y2="282" gradientUnits="userSpaceOnUse">
@@ -57,17 +57,23 @@
                   <stop offset=".72" stop-color="#e2c58c"/>
                   <stop offset="1" stop-color="#a78044"/>
                 </linearGradient>
+                <mask id="emblem-snake-reveal" maskUnits="userSpaceOnUse" x="48" y="26" width="96" height="262">
+                  <path class="emblem-trace" pathLength="1" d="M72 268 C75 255 105 247 105 233 C105 222 73 216 73 204 C73 191 106 178 109 163 C112 147 62 137 62 116 C62 94 98 86 133 100" stroke="white" stroke-width="34" stroke-linecap="round" fill="none"/>
+                </mask>
               </defs>
               <g fill="url(#emblem-gold)">
                 <circle cx="89" cy="45" r="12.5"/>
                 <path d="M73 54c8 8 24 9 32 0-4 10-11 14-16 14s-12-4-16-14z"/>
                 <path d="M82 68h14l-5 213h-3z"/>
+                <g class="emblem-snake">
                 <path stroke="#174333" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke fill" d="M132 100c-7 7-15 1-27 0-19-2-34 6-36 20-1 8 5 16 14 22v12c-19-9-29-22-28-38 1-21 17-32 41-33 17-1 31 5 36 17z"/>
                 <path stroke="#174333" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke fill" d="M97 137c17 10 23 23 16 36-6 12-24 19-33 28-5 5-3 11 4 16v6c-15-5-21-13-19-23 2-12 17-21 29-29 13-9 13-18 2-26z"/>
                 <path stroke="#174333" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke fill" d="M95 213c13 8 19 17 14 27-5 10-19 14-29 20-4 2-6 5-8 8 0-8 6-14 14-19 12-7 19-13 15-20-2-4-5-7-8-9z"/>
                 <path d="M130 98c3 2 4 7 9 8-5 1-8-3-11-5z"/>
+                <circle cx="119" cy="94" r="1.6" fill="#174333"/>
+                </g>
               </g>
-              <circle cx="119" cy="94" r="1.6" fill="#174333"/>
+
             </svg>
           </div>
           <p class="hero-specialty" data-field="specialty">Cirurgião Oncológico e Perícia Médica</p>
@@ -149,6 +155,16 @@
     </div>
     <div class="container"><p class="footer-note">As informações deste site são educativas e não substituem uma consulta médica.</p></div>
   </footer>
+  <dialog id="service-detail" class="service-dialog" aria-labelledby="service-detail-title">
+    <div class="dialog-inner">
+      <button type="button" class="close" aria-label="Fechar detalhes">×</button>
+      <p class="eyebrow">Especializações</p>
+      <h2 id="service-detail-title"></h2>
+      <p id="service-detail-meta" hidden></p>
+      <img id="service-detail-image" alt="" hidden>
+      <img id="service-detail-logo" class="institution-logo" alt="" hidden>
+    </div>
+  </dialog>
   <dialog id="booking" aria-labelledby="booking-title">
     <div class="dialog-inner">
       <button type="button" class="close" aria-label="Fechar">×</button>
