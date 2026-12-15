@@ -13,7 +13,7 @@ window.DOCTOR = {
   servicesTitle: "Especializações",
   services: [
     { title: "Perícia Médica", institution: "", year: "" },
-    { title: "Cirurgia Oncológica", institution: "Hospital Nossa Senhora das Graças", year: "1997", logo: "assets/hospital-nossa-senhora-das-gracas.svg" }
+    { title: "Cirurgia Oncológica", institution: "Hospital Nossa Senhora das Graças", year: "1997", logo: "assets/hospital-nossa-senhora-das-gracas.svg", image: "assets/cirurgia-oncologica.svg", imageAlt: "Equipe médica durante uma cirurgia" }
   ],
   officeText: "Informações sobre o consultório serão acrescentadas em breve.",
   address: "",
