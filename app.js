@@ -55,9 +55,13 @@
     card.className = "service-card";
     const heading = document.createElement("h3");
     heading.textContent = service.title;
-    const description = document.createElement("p");
-    description.textContent = service.description;
-    card.append(heading, description);
+    card.append(heading);
+    const detail = [service.institution, service.year].filter(Boolean).join(" · ");
+    if (detail) {
+      const description = document.createElement("p");
+      description.textContent = detail;
+      card.append(description);
+    }
     if (service.logo) card.append(institutionLogo(service.logo));
     services.append(card);
   });
