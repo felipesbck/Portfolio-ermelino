@@ -1,7 +1,7 @@
 // Dados do profissional. Complete os campos de contato e registro quando disponíveis.
 window.DOCTOR = {
   name: "Dr. Ermelino Franco Becker",
-  specialty: "Cirurgia Oncológica e Perícia Médica",
+  specialty: "Cirurgião Oncológico e Perícia Médica",
   registration: "",
   bio: "O Dr. Ermelino Franco Becker graduou-se em Medicina pela UFPR em 1994 e concluiu o mestrado em Direito Médico pela UNICURITIBA em 2021. Sua formação inclui cirurgia oncológica no Hospital Nossa Senhora das Graças, em 1997, e perícia médica.",
   portrait: "assets/ermelino-original.svg",
@@ -19,8 +19,10 @@ window.DOCTOR = {
   address: "",
   mapUrl: "",
   // WhatsApp com código do país e DDD, apenas números. Exemplo de formato: 55 + DDD + número.
-  whatsapp: "",
-  email: "",
+  whatsapp: "554191067274",
+  email: "ermelinofrancobecker@gmail.com",
+  phone: "+5541991067274",
+  instagram: "ermelinobecker",
   faqs: [
     { question: "Como funciona a primeira consulta?", answer: "A consulta começa com uma conversa sobre seu histórico de saúde, suas dúvidas e seus objetivos. O médico orienta os próximos passos conforme a avaliação." },
     { question: "O que devo levar?", answer: "Se tiver, leve seus exames anteriores e uma lista dos medicamentos que utiliza." },
