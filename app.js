@@ -111,7 +111,7 @@
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   if ("IntersectionObserver" in window && !motionPreference.matches) {
     const elements = document.querySelectorAll([
-      "#sobre .about-grid > *",
+      "#sobre .about-grid > *", "#formacao .formation-grid > *",
       "#atuacao .container > .eyebrow", "#atuacao h2", "#atuacao .section-intro",
       "#atuacao .service-card",
       "#consultorio .office-grid > *",
