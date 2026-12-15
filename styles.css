@@ -243,9 +243,12 @@ html.intro-active .site-intro {
 .hero-copy { position: relative; z-index: 1; width: 52%; padding: 1rem 0 2rem; }
 .hero-art {
   position: absolute;
-  inset: 0 0 0 auto;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
   width: min(54%, 820px);
-  height: auto;
+  height: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
