@@ -1,26 +1,19 @@
 // Dados do profissional. Complete os campos de contato e registro quando disponíveis.
 window.DOCTOR = {
   name: "Dr. Ermelino Franco Becker",
-  specialty: "Oncologia e perícia médica",
-  city: "Curitiba, PR",
+  specialty: "Cirurgia Oncológica e Perícia Médica",
   registration: "",
-  trainingSummary: "UFPR · Turma de 1995",
-  degreeSummary: "Direito Médico · UNICURITIBA",
-  modality: "Consulta presencial",
-  headline: "Atuação em <em>oncologia e perícia médica.</em>",
-  intro: "Atendimento em oncologia e atuação em perícia médica.",
-  bio: "O Dr. Ermelino Franco Becker formou-se em Medicina pela UFPR, na turma de 1995. Especializou-se em oncologia no Hospital Nossa Senhora das Graças, em Curitiba, e concluiu o mestrado em Direito Médico pela UNICURITIBA. Sua atuação também inclui a perícia médica.",
-  portrait: "assets/portrait.svg",
-  portraitAlt: "Retrato ilustrativo do médico",
+  bio: "O Dr. Ermelino Franco Becker graduou-se em Medicina pela UFPR em 1994 e concluiu o mestrado em Direito Médico pela UNICURITIBA em 2021. Sua formação inclui cirurgia oncológica no Hospital Nossa Senhora das Graças, em 1997, e perícia médica.",
+  portrait: "assets/ermelino-retrato.svg",
+  portraitAlt: "Dr. Ermelino Franco Becker",
   training: [
-    { title: "Graduação em Medicina", institution: "Universidade Federal do Paraná", detail: "Turma de 1995", logo: "assets/ufpr.svg" },
-    { title: "Especialização em Oncologia", institution: "Hospital Nossa Senhora das Graças", detail: "Curitiba, PR", logo: "assets/hospital-nossa-senhora-das-gracas.svg" },
-    { title: "Mestrado em Direito Médico", institution: "UNICURITIBA", detail: "", logo: "assets/unicuritiba.svg" }
+    { title: "Graduação em Medicina", institution: "Universidade Federal do Paraná", detail: "1994", logo: "assets/ufpr.svg" },
+    { title: "Mestrado em Direito Médico", institution: "UNICURITIBA", detail: "2021", logo: "assets/unicuritiba.svg" }
   ],
-  servicesTitle: "Oncologia e <em>perícia médica.</em>",
+  servicesTitle: "Especializações",
   services: [
-    { title: "Oncologia", description: "Especialização em oncologia no Hospital Nossa Senhora das Graças, em Curitiba.", logo: "assets/hospital-nossa-senhora-das-gracas.svg" },
-    { title: "Perícia médica", description: "Atuação em perícia médica e análise técnica de questões relacionadas à saúde." }
+    { title: "Perícia Médica", institution: "", year: "" },
+    { title: "Cirurgia Oncológica", institution: "Hospital Nossa Senhora das Graças", year: "1997", logo: "assets/hospital-nossa-senhora-das-gracas.svg" }
   ],
   officeText: "Informações sobre o consultório serão acrescentadas em breve.",
   address: "",
