@@ -1,13 +1,13 @@
 // Dados fictícios para demonstração. Substitua antes de publicar.
 window.DOCTOR = {
-  name: "Dr. Henrique Almeida",
+  name: "Dr. Ermelino Franco Becker",
   specialty: "Cardiologia",
   city: "Curitiba, PR",
   registration: "CRM-PR 00000 · RQE 00000",
   modality: "Consulta presencial",
   headline: "Um olhar atento para a saúde do seu <em>coração.</em>",
   intro: "Consultas com escuta cuidadosa, avaliação individualizada e orientação clara em cada etapa do cuidado cardiovascular.",
-  bio: "O Dr. Henrique Almeida atua em cardiologia clínica com foco na prevenção e no acompanhamento cardiovascular. Sua abordagem valoriza a conversa, a história de cada paciente e a construção conjunta do plano de cuidado.",
+  bio: "O Dr. Ermelino Franco Becker atua em cardiologia clínica com foco na prevenção e no acompanhamento cardiovascular. Sua abordagem valoriza a conversa, a história de cada paciente e a construção conjunta do plano de cuidado.",
   portrait: "assets/portrait.svg",
   portraitAlt: "Retrato ilustrativo do médico",
   training: [
