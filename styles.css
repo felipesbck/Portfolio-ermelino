@@ -168,36 +168,52 @@ dialog::backdrop { background: #102c27a6; }
   }
 }
 
-/* Abertura do bastão de Asclépio */
+/* Abertura com o mesmo emblema do nome */
 .site-intro { display: none; }
 html.intro-active { overflow: hidden; }
 html.intro-active .site-intro {
+  display: block;
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
+  pointer-events: none;
+}
+.site-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: radial-gradient(ellipse at 50% 42%, #21483a 0%, #12352b 55%, #0c271f 100%);
-  animation: intro-exit 2.8s linear both;
 }
-.asclepius { width: min(210px, 42vw, 34vh); height: auto; overflow: visible; }
-.snake-body { stroke: url(#intro-gold); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.snake-trace, .intro-rod { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.intro-active .intro-rod { animation: draw-rod .55s ease-out .05s forwards; }
-.intro-active .snake-trace { animation: draw-snake 1.5s ease-in-out .28s forwards; }
-.rod-knob, .snake-head { opacity: 0; }
-.intro-active .rod-knob { animation: intro-appear .3s ease-out .05s forwards; }
-.intro-active .snake-head { animation: intro-appear .22s ease-out 1.65s forwards; }
-@keyframes draw-rod { to { stroke-dashoffset: 0; } }
-@keyframes draw-snake { to { stroke-dashoffset: 0; } }
-@keyframes intro-appear { to { opacity: 1; } }
-@keyframes intro-exit {
-  0%, 76% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
+.intro-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(125px, 25vw, 34vh);
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  filter: drop-shadow(0 5px 16px #081b1355);
 }
+.intro-active .header, .intro-active main, .intro-active .footer {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-active .hero .medical-emblem { visibility: hidden; }
+.intro-active.intro-revealing .header,
+.intro-active.intro-revealing main,
+.intro-active.intro-revealing .footer {
+  animation: site-reveal .9s ease both;
+}
+.intro-active.intro-revealing .site-intro::before {
+  animation: intro-backdrop-out .9s ease both;
+}
+@keyframes site-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html.intro-active { overflow: auto; }
   html.intro-active .site-intro { display: none; }
+  .intro-active .header, .intro-active main, .intro-active .footer { opacity: 1; pointer-events: auto; }
+  .intro-active .hero .medical-emblem { visibility: visible; }
 }
 
 .service-card .institution-logo { margin-top: 1rem; }
