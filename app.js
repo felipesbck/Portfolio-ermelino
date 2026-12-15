@@ -107,5 +107,39 @@
     if (event.key === "Escape") closeMenu();
   });
   window.matchMedia("(min-width: 681px)").addEventListener("change", closeMenu);
+  // O conteúdo permanece visível quando JavaScript ou o observador não estão disponíveis.
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !motionPreference.matches) {
+    const elements = document.querySelectorAll([
+      "#sobre .about-grid > *",
+      "#atuacao .container > .eyebrow", "#atuacao h2", "#atuacao .section-intro",
+      "#atuacao .service-card",
+      "#consultorio .office-grid > *",
+      "#duvidas .faq-grid > *",
+      "#contato .contact-inner > *"
+    ].join(","));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("reveal-pending");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    elements.forEach(element => {
+      const top = element.getBoundingClientRect().top;
+      if (top < window.innerHeight - 24) return;
+      element.classList.add("reveal-item", "reveal-pending");
+      if (element.classList.contains("service-card")) {
+        const index = Array.from(element.parentElement.children).indexOf(element);
+        element.style.setProperty("--reveal-delay", Math.min(index * 90, 270) + "ms");
+      }
+      observer.observe(element);
+    });
+    motionPreference.addEventListener("change", event => {
+      if (!event.matches) return;
+      observer.disconnect();
+      elements.forEach(element => element.classList.remove("reveal-pending"));
+    });
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
