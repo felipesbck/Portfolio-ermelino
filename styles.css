@@ -313,3 +313,22 @@ html.intro-active .site-intro {
   .hero-contacts { gap: .45rem; margin-top: 1.2rem; }
   .hero-contacts a { padding: .4rem .55rem; }
 }
+
+
+.hero-name {
+  display: flex;
+  align-items: center;
+  gap: clamp(.7rem, 1.5vw, 1.5rem);
+  margin-bottom: 1rem;
+}
+.hero-name h1 { margin: 0; min-width: 0; }
+.medical-emblem {
+  display: block;
+  width: clamp(36px, 4vw, 58px);
+  height: auto;
+  flex: 0 0 auto;
+  opacity: .95;
+}
+@media (max-width: 680px) {
+  .medical-emblem { width: clamp(30px, 8vw, 42px); }
+}
