@@ -141,5 +141,13 @@
       elements.forEach(element => element.classList.remove("reveal-pending"));
     });
   }
+  const intro = document.querySelector(".site-intro");
+  if (intro) {
+    intro.addEventListener("animationend", event => {
+      if (event.target === intro && event.animationName === "intro-exit") {
+        document.documentElement.classList.remove("intro-active");
+      }
+    });
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
