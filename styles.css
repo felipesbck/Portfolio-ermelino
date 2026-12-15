@@ -53,7 +53,6 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .hero-art { position: relative; padding: 0 14px 0 12px; isolation: isolate; }
 .portrait-frame { height: clamp(410px, 40vw, 510px); overflow: hidden; border-radius: 48% 48% 5px 5px / 36% 36% 5px 5px; background: var(--sage); }
 .portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
-.hero-art::before { content: ""; position: absolute; z-index: -1; inset: -10px 4px 10px 2px; border: 1px solid var(--gold); border-radius: 48% 48% 5px 5px / 36% 36% 5px 5px; }
 .portrait-caption { position: absolute; bottom: 18px; left: -15px; display: flex; align-items: center; gap: .55rem; background: var(--white); padding: .65rem .9rem; border: 1px solid var(--line); box-shadow: 0 8px 24px #12352b12; font-size: .78rem; font-weight: 700; }
 .caption-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .art-lines { position: absolute; z-index: -2; width: 115px; right: -45px; bottom: -26px; stroke: var(--gold); stroke-width: 1; opacity: .55; }
@@ -228,4 +227,18 @@ html.intro-active .site-intro {
   .hero-copy { padding: 1rem 0 .5rem; }
   .hero h1 { font-size: clamp(2.8rem, 10vw, 4rem); }
   .hero-art img { height: min(95vw, 410px); }
+}
+
+/* Integração do retrato à base da abertura */
+.hero-art { justify-content: flex-end; }
+.hero-art::before { content: none; }
+.hero-art img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(390px, 43vw, 570px);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+@media (max-width: 680px) {
+  .hero-art { justify-content: center; }
+  .hero-art img { height: min(110vw, 460px); }
 }
