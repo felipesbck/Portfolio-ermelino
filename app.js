@@ -161,13 +161,59 @@
       elements.forEach(element => element.classList.remove("reveal-pending"));
     });
   }
+  const root = document.documentElement;
   const intro = document.querySelector(".site-intro");
-  if (intro) {
-    intro.addEventListener("animationend", event => {
-      if (event.target === intro && event.animationName === "intro-exit") {
-        document.documentElement.classList.remove("intro-active");
-      }
-    });
+  const emblem = document.querySelector(".hero .medical-emblem");
+  if (root.classList.contains("intro-active")) {
+    const finishIntro = () => {
+      root.classList.remove("intro-active", "intro-revealing");
+      if (intro) intro.replaceChildren();
+    };
+    if (!intro || !emblem || !Element.prototype.animate || motionPreference.matches) {
+      finishIntro();
+    } else {
+      // O clone mantém o desenho e as cores do emblema que receberá a animação.
+      const moving = emblem.cloneNode(true);
+      moving.classList.remove("medical-emblem");
+      moving.classList.add("intro-emblem");
+      const ids = new Map();
+      moving.querySelectorAll("[id]").forEach(node => {
+        const original = node.id;
+        ids.set(original, "intro-copy-" + original);
+        node.id = ids.get(original);
+      });
+      moving.querySelectorAll("*").forEach(node => {
+        Array.from(node.attributes).forEach(attr => {
+          let value = attr.value;
+          ids.forEach((replacement, original) => {
+            value = value.split("#" + original).join("#" + replacement);
+          });
+          if (value !== attr.value) node.setAttribute(attr.name, value);
+        });
+      });
+      intro.append(moving);
+      moving.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: "both" });
+      window.setTimeout(() => {
+        if (!root.classList.contains("intro-active") || motionPreference.matches) {
+          finishIntro();
+          return;
+        }
+        const from = moving.getBoundingClientRect();
+        const to = emblem.getBoundingClientRect();
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        const scale = to.width / from.width;
+        root.classList.add("intro-revealing");
+        const flight = moving.animate([
+          { transform: "translate(-50%, -50%)" },
+          { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${scale})` }
+        ], { duration: 900, easing: "cubic-bezier(.22,.7,.25,1)", fill: "forwards" });
+        flight.finished.then(finishIntro, finishIntro);
+      }, 800);
+      motionPreference.addEventListener("change", event => {
+        if (event.matches) finishIntro();
+      });
+    }
   }
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
