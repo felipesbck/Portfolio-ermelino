@@ -14,7 +14,7 @@ window.DOCTOR = {
     "Graduação em Medicina · Instituição a informar",
     "Residência em Cardiologia · Instituição a informar"
   ],
-  servicesTitle: "Cuidados em <em>cardiologia.</em>",
+  servicesTitle: "Especialização em <em>cardiologia.</em>",
   services: [
     { title: "Prevenção cardiovascular", description: "Avaliação de fatores de risco e orientação sobre hábitos de vida." },
     { title: "Hipertensão arterial", description: "Investigação e acompanhamento da pressão arterial." },
