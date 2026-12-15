@@ -7,7 +7,10 @@
     // Apenas estes campos admitem a marcação <em> do arquivo de configuração.
     if (key === "headline") renderEmphasis(element, doctor[key]);
     else element.textContent = doctor[key];
+    if (element.hasAttribute("hidden")) element.hidden = !doctor[key];
   });
+  const credential = document.querySelector(".credential");
+  if (credential) credential.hidden = !doctor.registration;
   function renderEmphasis(element, value) {
     element.replaceChildren();
     const parts = value.split(/(<em>.*?<\/em>)/g);
@@ -25,24 +28,37 @@
   portrait.alt = doctor.portraitAlt;
   renderEmphasis(document.querySelector("#atuacao h2"), doctor.servicesTitle);
   const training = document.getElementById("training");
+  function institutionLogo(source) {
+    const image = document.createElement("img");
+    image.className = "institution-logo";
+    image.src = source;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    return image;
+  }
   doctor.training.forEach(item => {
     const li = document.createElement("li");
-    li.textContent = item;
+    if (item.logo) li.append(institutionLogo(item.logo));
+    const text = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    const institution = document.createElement("p");
+    institution.textContent = [item.institution, item.detail].filter(Boolean).join(" · ");
+    text.append(title, institution);
+    li.append(text);
     training.append(li);
   });
   const services = document.getElementById("services");
-  doctor.services.forEach((service, index) => {
+  doctor.services.forEach(service => {
     const card = document.createElement("article");
     card.className = "service-card";
-    const number = document.createElement("span");
-    number.className = "service-number";
-    number.textContent = String(index + 1).padStart(2, "0");
-    number.setAttribute("aria-hidden", "true");
     const heading = document.createElement("h3");
     heading.textContent = service.title;
     const description = document.createElement("p");
     description.textContent = service.description;
-    card.append(number, heading, description);
+    card.append(heading, description);
+    if (service.logo) card.append(institutionLogo(service.logo));
     services.append(card);
   });
   const faq = document.getElementById("faq-list");
