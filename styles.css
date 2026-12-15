@@ -229,23 +229,50 @@ html.intro-active .site-intro {
   .hero-art img { height: min(95vw, 410px); }
 }
 
-/* Retrato editorial com transição na base */
+/* Fotografia com fundo original e transição do verde para o preto */
+.hero {
+  position: relative;
+  background: linear-gradient(100deg, #174333 0%, #174333 32%, #10291e 52%, #111713 72%, #0c100d 100%);
+}
+.hero-grid {
+  display: flex;
+  align-items: center;
+  min-height: 530px;
+  padding: 40px 0;
+}
+.hero-copy { position: relative; z-index: 1; width: 52%; padding: 1rem 0 2rem; }
 .hero-art {
-  height: clamp(320px, 34vw, 455px);
-  justify-content: center;
-  align-items: flex-start;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(54%, 820px);
+  height: auto;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 29%, #000 100%);
 }
 .hero-art::before { content: none; }
 .hero-art img {
-  width: min(100%, 520px);
-  max-width: 100%;
-  height: auto;
-  align-self: flex-start;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
   mask-image: none;
 }
 @media (max-width: 680px) {
-  .hero-art { height: min(88vw, 400px); }
-  .hero-art img { width: min(100%, 440px); height: auto; }
+  .hero {
+    background: linear-gradient(180deg, #174333 0%, #174333 35%, #111713 78%, #0c100d 100%);
+  }
+  .hero-grid { display: block; min-height: 0; padding: 24px 0 0; }
+  .hero-copy { width: 100%; padding: 1rem 0 1.5rem; }
+  .hero-art {
+    position: relative;
+    width: calc(100% + 36px);
+    height: min(110vw, 500px);
+    margin-inline: -18px;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  }
+  .hero-art img { width: 100%; height: 100%; object-position: center 16%; }
 }
