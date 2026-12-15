@@ -206,3 +206,26 @@ html.intro-active .site-intro {
   .training li { gap: .8rem; }
   .training .institution-logo { width: 82px; height: 56px; padding: 5px; }
 }
+
+/* Abertura com retrato */
+.header { background: #174333; border-color: #ffffff20; color: #f6f4ee; }
+.header .nav > a { color: #d4e2d8; }
+.header .nav > a:hover { color: white; }
+.header .button-dark { background: #f6f4ee; color: #12352b; }
+.header .button-dark:hover { background: #dce8dc; }
+.header .menu-toggle { color: #f6f4ee; border-color: #ffffff55; }
+.hero { background: #174333; color: #f6f4ee; }
+.hero-grid { grid-template-columns: 1.1fr .9fr; min-height: 500px; padding: 28px 0 0; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.hero-copy { align-self: center; padding: 2rem 0 3rem; }
+.hero h1 { font-size: clamp(3.2rem, 6vw, 6rem); line-height: 1.04; margin: 0 0 1rem; }
+.hero-specialty { color: #d4e2d8; font-size: clamp(1.05rem, 2vw, 1.55rem); margin: 0; font-weight: 500; }
+.hero-art { padding: 0; align-self: end; display: flex; justify-content: center; }
+.hero-art img { display: block; width: 100%; height: clamp(360px, 40vw, 510px); object-fit: contain; object-position: center bottom; }
+.office-grid { grid-template-columns: 1fr; }
+@media (max-width: 680px) {
+  .nav { background: #174333; border-color: #ffffff30; }
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; gap: 0; padding: 26px 0 0; }
+  .hero-copy { padding: 1rem 0 .5rem; }
+  .hero h1 { font-size: clamp(2.8rem, 10vw, 4rem); }
+  .hero-art img { height: min(95vw, 410px); }
+}
