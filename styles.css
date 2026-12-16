@@ -388,3 +388,238 @@ html.intro-active .site-intro {
 @media (prefers-reduced-motion: reduce) {
   .intro-emblem .emblem-trace { animation: none; stroke-dashoffset: 0; }
 }
+
+
+/* Atuação e agendamento */
+.practice-index {
+  padding: clamp(44px, 6vw, 78px) 0;
+  background: var(--sage);
+}
+.practice-index-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+}
+.practice-index-heading .eyebrow { margin: 0; color: var(--muted); }
+.practice-index-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  letter-spacing: -.045em;
+}
+.practice-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #12352b45;
+}
+.practice-choices a {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 112px;
+  padding: 1.2rem 1.4rem 1.2rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid #12352b45;
+  transition: padding .2s ease, color .2s ease;
+}
+.practice-choices a + a {
+  border-left: 1px solid #12352b45;
+  padding-left: 1.5rem;
+}
+.practice-choices a:hover {
+  color: var(--accent);
+  padding-right: .8rem;
+}
+.practice-number { color: var(--gold); font: 400 1.15rem var(--serif); }
+.practice-choice-copy strong,
+.practice-choice-copy small { display: block; }
+.practice-choice-copy strong { font: 500 1.45rem/1.25 var(--serif); }
+.practice-choice-copy small { margin-top: .35rem; color: var(--muted); font-size: .84rem; }
+.practice-arrow { font-size: 1.4rem; }
+.practice-detail { scroll-margin-top: 84px; }
+.surgery-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  background: var(--white);
+}
+.surgery-image {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  background: #d5d7d0;
+}
+.surgery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 48% 50%;
+}
+.surgery-image p {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .78rem;
+}
+.surgery-copy {
+  align-self: center;
+  max-width: 580px;
+  padding: clamp(2.5rem, 7vw, 7rem);
+}
+.surgery-copy .eyebrow,
+.expertise-heading .eyebrow { color: var(--muted); }
+.surgery-copy h2,
+.expertise-heading h2 { margin: 0 0 1.25rem; }
+.surgery-copy h2 em,
+.expertise-heading h2 em { color: var(--accent); }
+.surgery-copy > p:not(.eyebrow),
+.expertise-copy > p { max-width: 430px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.practice-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  margin-top: 1.2rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.practice-action span { transition: transform .2s; }
+.practice-action:hover span { transform: translate(3px, -3px); }
+.expertise-detail {
+  padding: clamp(64px, 9vw, 122px) 0;
+  background: var(--sage);
+}
+.expertise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 9vw, 9rem);
+  align-items: center;
+}
+.expertise-heading h2 { max-width: 530px; }
+.expertise-copy {
+  padding: 1.5rem 0 1.5rem 2rem;
+  border-left: 1px solid #12352b45;
+}
+.expertise-copy > p { font-size: 1.1rem; }
+.appointment {
+  padding: clamp(68px, 9vw, 116px) 0;
+  background: var(--ink);
+  color: var(--white);
+}
+.appointment-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(3rem, 9vw, 9rem);
+  align-items: start;
+}
+.appointment .eyebrow { color: #c6d8cb; }
+.appointment-copy h2 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+.appointment-copy > p:last-child { max-width: 340px; color: #d4e2d8; }
+.appointment-form {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.appointment-options { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; border: 0; padding: 0; margin: 0 0 1rem; }
+.appointment-options legend,
+.appointment-form > label {
+  margin-bottom: .55rem;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.appointment-options legend { grid-column: 1 / -1; }
+.appointment-options label { position: relative; }
+.appointment-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.appointment-options label span {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.appointment-options input:checked + span { border-color: var(--ink); background: #e8ede5; }
+.appointment-options input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
+.appointment-form > label:not(:first-child) { margin-top: .25rem; }
+.appointment-form > label span { font-weight: 400; }
+.appointment-form input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .75rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.appointment-form .button {
+  justify-self: start;
+  margin-top: .75rem;
+  background: var(--ink);
+  color: var(--white);
+}
+.appointment-note { margin: .2rem 0 0; color: var(--muted); font-size: .78rem; }
+.appointment-email { color: var(--ink); font-size: .84rem; text-underline-offset: 4px; }
+.hero-name h1 { font-size: clamp(2.8rem, 5.4vw, 5.2rem); }
+@media (max-width: 800px) {
+  .practice-index-heading { align-items: flex-start; flex-direction: column; gap: .4rem; }
+  .surgery-detail { grid-template-columns: 1fr 1fr; }
+  .surgery-copy { padding: clamp(1.5rem, 5vw, 3rem); }
+  .surgery-image { min-height: 460px; }
+  .appointment-grid { grid-template-columns: .8fr 1.2fr; gap: 2rem; }
+}
+@media (max-width: 680px) {
+  .practice-choices { grid-template-columns: 1fr; }
+  .practice-choices a { min-height: 88px; padding-right: 0; }
+  .practice-choices a + a { border-left: 0; padding-left: 0; }
+  .surgery-detail, .expertise-grid, .appointment-grid { grid-template-columns: 1fr; }
+  .surgery-image { min-height: 360px; }
+  .surgery-copy { padding: 3rem 18px 3.5rem; }
+  .expertise-copy { padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid #12352b45; }
+  .appointment-grid { gap: 2rem; }
+  .appointment-form { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-choices a, .practice-action span { transition: none; }
+}
+
+
+@media (min-width: 681px) and (max-width: 850px) {
+  .menu-toggle { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 84px;
+    background: #174333;
+    border-bottom: 1px solid #ffffff30;
+    padding: 1rem 24px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .nav.open { display: flex; }
+  .nav > a { padding: .35rem 0; }
+}
