@@ -5,13 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4ee">
   <script>
-    // A abertura é decorativa e acontece uma vez por sessão.
+    // A abertura acontece em cada acesso direto à página inicial.
     (() => {
       if (location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      try {
-        if (sessionStorage.getItem("ermelino-intro-seen")) return;
-        sessionStorage.setItem("ermelino-intro-seen", "1");
-      } catch (_) {}
       document.documentElement.classList.add("intro-active");
       window.setTimeout(() => document.documentElement.classList.remove("intro-active", "intro-revealing"), 5000);
     })();
@@ -21,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script src="config.js?v=10" defer></script>
   <script src="app.js?v=7" defer></script>
 </head>
