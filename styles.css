@@ -682,3 +682,21 @@ html.intro-active .site-intro {
   .role-logo { width: 88px; height: 62px; }
 }
 
+
+
+/* Logos acadêmicos integrados ao fundo da formação */
+.formation .institution-logo {
+  flex: 0 0 132px;
+  width: 132px;
+  height: 78px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 680px) {
+  .formation .institution-logo { flex-basis: 112px; width: 112px; height: 70px; }
+}
+@media (max-width: 420px) {
+  .formation .institution-logo { flex-basis: 96px; width: 96px; height: 62px; }
+}
