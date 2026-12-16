@@ -642,39 +642,43 @@ html.intro-active .site-intro {
 .surgery-location address { color: var(--muted); font-size: .9rem; font-style: normal; line-height: 1.65; }
 .surgery-location a { display: inline-block; color: var(--ink); font-size: .85rem; font-weight: 700; text-underline-offset: 4px; }
 .role-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  display: flex;
+  flex-direction: column;
   margin: 1.7rem 0 .5rem;
-  background: #12352b30;
-  border: 1px solid #12352b30;
+  border-top: 1px solid #12352b35;
 }
 .role-card {
-  min-height: 150px;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.1rem;
-  background: var(--sage);
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4rem;
+  min-height: 112px;
+  padding: 1rem .2rem;
+  border-bottom: 1px solid #12352b35;
+  background: transparent;
 }
 .role-logo {
   display: block;
-  flex: 0 0 82px;
-  width: 82px;
-  height: 58px;
+  width: 132px;
+  height: 78px;
   object-fit: contain;
-  padding: 4px;
-  background: #fffefa;
+  padding: 0;
+  background: transparent;
+  mix-blend-mode: multiply;
 }
-.role-logo-abmlpm { height: 62px; }
+.role-logo[src*="policia-cientifica"] { mix-blend-mode: normal; }
 .role-card h3 { margin: 0 0 .35rem; font: 500 1.12rem/1.25 var(--serif); }
-.role-card p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.role-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .formation-note { max-width: 360px; color: var(--muted); }
 @media (max-width: 900px) {
-  .role-list { grid-template-columns: 1fr; }
   .role-card { min-height: 0; }
 }
 @media (max-width: 680px) {
-  .role-card { gap: .8rem; padding: .9rem; }
-  .role-logo { flex-basis: 68px; width: 68px; height: 52px; }
+  .role-card { grid-template-columns: 112px minmax(0, 1fr); gap: .9rem; padding: .9rem 0; }
+  .role-logo { width: 104px; height: 68px; }
 }
+@media (max-width: 380px) {
+  .role-card { grid-template-columns: 92px minmax(0, 1fr); gap: .75rem; }
+  .role-logo { width: 88px; height: 62px; }
+}
+
