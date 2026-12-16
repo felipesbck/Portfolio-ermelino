@@ -623,3 +623,5 @@ html.intro-active .site-intro {
   .nav.open { display: flex; }
   .nav > a { padding: .35rem 0; }
 }
+
+.header .nav > a.button-dark { color: #12352b; }
